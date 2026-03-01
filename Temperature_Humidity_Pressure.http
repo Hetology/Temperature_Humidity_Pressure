@@ -1,0 +1,6 @@
+@Temperature_Humidity_Pressure_HostAddress = http://localhost:5038
+
+GET {{Temperature_Humidity_Pressure_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

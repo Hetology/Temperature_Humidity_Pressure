@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/CMakeFiles/bootloader"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/CMakeFiles/bootloader.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/CMakeFiles/bootloader-complete.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
+		},
+		{
+			"file" : "P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"bootloader"
+		],
+		"name" : "bootloader"
+	}
+}

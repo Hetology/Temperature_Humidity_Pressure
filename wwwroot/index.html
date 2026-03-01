@@ -1,0 +1,269 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telemetry Dashboard</title>
+    <style>
+        body {
+            font-family: system-ui, Arial;
+            margin: 24px;
+            background: #0b0f14;
+            color: #e9eef5;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            line-height: 1.2;
+        }
+
+            .brand h1 {
+                margin: 0;
+                font-size: 22px;
+            }
+
+            .brand .meta {
+                color: #9fb0c3;
+                font-size: 13px;
+            }
+
+        .card {
+            background: #121923;
+            border: 1px solid #1f2a38;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.25);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 920px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .label {
+            color: #9fb0c3;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .value {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 6px 0 10px;
+        }
+
+        .unit {
+            font-size: 14px;
+            color: #9fb0c3;
+            font-weight: 600;
+        }
+
+        .bar {
+            height: 12px;
+            border-radius: 999px;
+            background: #1a2431;
+            overflow: hidden;
+            border: 1px solid #273447;
+        }
+
+        .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg,#2dd4bf,#60a5fa,#a78bfa);
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pill {
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: #0f1720;
+            border: 1px solid #223043;
+            color: #cfe0f6;
+        }
+
+        select, input {
+            background: #0f1720;
+            border: 1px solid #223043;
+            color: #cfe0f6;
+            padding: 8px 10px;
+            border-radius: 12px;
+        }
+
+        a {
+            color: #8ab4f8;
+            text-decoration: none;
+        }
+
+        .footer {
+            margin-top: 14px;
+            color: #9fb0c3;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .icon {
+            font-size: 18px;
+            opacity: .9;
+        }
+    </style>
+</head>
+<body>
+    <div class="top">
+        <div class="brand">
+            <h1>🏭 Telemetry HMI (Local)</h1>
+            <div class="meta">
+                <span id="sigName">Hoàng Thanh Lương</span> •
+                <span id="sigCompany">SAMSUNG ELECTRONIC VIETNAM</span> •
+                <span>Server time: <b id="clock">--</b></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="pill">Device</div>
+            <select id="deviceSelect"></select>
+            <div class="pill">Refresh</div>
+            <input id="interval" type="number" min="200" step="100" value="1000" style="width:92px" />
+            <div class="pill">ms</div>
+            <a class="pill" href="/swagger" target="_blank">Swagger</a>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="label"><span><span class="icon">🌡️</span> Temperature</span><span id="tRange">-10 → 60 °C</span></div>
+            <div class="value"><span id="temp">--</span><span class="unit"> °C</span></div>
+            <div class="bar"><div class="fill" id="tempBar"></div></div>
+            <div class="label" style="margin-top:10px">Last update (UTC): <b id="tTs">--</b></div>
+        </div>
+
+        <div class="card">
+            <div class="label"><span><span class="icon">💧</span> Humidity</span><span id="hRange">0 → 100 %RH</span></div>
+            <div class="value"><span id="hum">--</span><span class="unit"> %</span></div>
+            <div class="bar"><div class="fill" id="humBar"></div></div>
+            <div class="label" style="margin-top:10px">Remote IP: <b id="rip">--</b></div>
+        </div>
+
+        <div class="card">
+            <div class="label"><span><span class="icon">🧭</span> Pressure</span><span id="pRange">90k → 110k Pa</span></div>
+            <div class="value"><span id="pres">--</span><span class="unit"> Pa</span></div>
+            <div class="bar"><div class="fill" id="presBar"></div></div>
+            <div class="label" style="margin-top:10px">Device: <b id="did">--</b></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div>Tip: Gửi data bằng <code>POST /api/telemetry</code> rồi dashboard sẽ nhảy.</div>
+        <div>Build: <span id="buildTime"></span></div>
+    </div>
+
+    <script>
+  // ====== bạn có thể sửa signature tại đây ======
+  document.getElementById("sigName").textContent = "HOÀNG THANH LƯƠNG";
+  document.getElementById("sigCompany").textContent = "SAMSUNG ELECTRONIC VIETNAM";
+
+  const el = (id) => document.getElementById(id);
+
+  const ranges = {
+    temp: { min: -10, max: 60 },
+    hum:  { min: 0, max: 100 },
+    pres: { min: 90000, max: 110000 }
+  };
+
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function pct(value, r){ return clamp01((value - r.min) / (r.max - r.min)) * 100; }
+
+  async function loadDevices(){
+    try{
+      const r = await fetch("/api/devices");
+      if(!r.ok) return;
+      const list = await r.json();
+      const sel = el("deviceSelect");
+      const current = sel.value;
+      sel.innerHTML = "";
+      (list.length ? list : ["esp32s3-001"]).forEach(d=>{
+        const opt = document.createElement("option");
+        opt.value = d; opt.textContent = d;
+        sel.appendChild(opt);
+      });
+      if(current) sel.value = current;
+    }catch{}
+  }
+
+  async function refresh(){
+    const deviceId = el("deviceSelect").value || "esp32s3-001";
+    try{
+      const r = await fetch(`/api/telemetry/recent?deviceId=${encodeURIComponent(deviceId)}&take=1`);
+      if(!r.ok) return;
+      const arr = await r.json();
+      if(!arr.length) return;
+      const x = arr[arr.length-1];
+
+      el("did").textContent = x.deviceId ?? x.DeviceId ?? deviceId;
+      el("temp").textContent = (x.tempC ?? x.TempC).toFixed(2);
+      el("hum").textContent  = (x.humidityRH ?? x.HumidityRH).toFixed(2);
+      el("pres").textContent = Math.round(x.pressurePa ?? x.PressurePa);
+      el("tTs").textContent  = (x.timestampUtc ?? x.TimestampUtc) ?? "--";
+      el("rip").textContent  = (x.remoteIp ?? x.RemoteIp) ?? "--";
+
+      const t = x.tempC ?? x.TempC;
+      const h = x.humidityRH ?? x.HumidityRH;
+      const p = x.pressurePa ?? x.PressurePa;
+
+      el("tempBar").style.width = pct(t, ranges.temp) + "%";
+      el("humBar").style.width  = pct(h, ranges.hum) + "%";
+      el("presBar").style.width = pct(p, ranges.pres) + "%";
+    }catch{}
+  }
+
+  function tickClock(){
+    el("clock").textContent = new Date().toLocaleString();
+  }
+
+  el("buildTime").textContent = new Date().toLocaleString();
+  el("deviceSelect").addEventListener("change", refresh);
+
+  let timer = null;
+  function startTimer(){
+    if(timer) clearInterval(timer);
+    const ms = Math.max(200, Number(el("interval").value || 1000));
+    timer = setInterval(refresh, ms);
+  }
+  el("interval").addEventListener("change", startTimer);
+
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  (async () => {
+    await loadDevices();
+    startTimer();
+    refresh();
+    setInterval(loadDevices, 3000);
+  })();
+    </script>
+</body>
+</html>

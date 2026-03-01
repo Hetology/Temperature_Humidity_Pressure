@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/CMakeFiles/bootloader
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/CMakeFiles/bootloader.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/CMakeFiles/bootloader-complete.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+P:/ESP32/BME280_Project/Temperature_Humidity_Pressure/esp32_program/BME280_Program/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule
